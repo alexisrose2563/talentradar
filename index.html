@@ -206,9 +206,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© Talent Radar · Alexis Rose · Scouting football<span id="visits" hidden title="Visites"></span></span><span><a href="https://www.linkedin.com/in/alexis-rose-0143848a" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/talentradar.scout/" target="_blank" rel="noopener">Instagram</a></span></div></footer>
 <script>
 (function(){var MIN=100,el=document.getElementById('visits');if(!el)return;
-fetch('https://talentradar.goatcounter.com/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-var n=parseInt(String(j.count).replace(/\D/g,''),10);if(!n||n<MIN)return;
-el.innerHTML=' · <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'+j.count;el.hidden=false}).catch(function(){})})();
+var B='https://talentradar.goatcounter.com/counter/',N=function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0},G=function(p){return fetch(B+p+'.json').then(function(r){if(r.status===404)return 0;if(!r.ok)throw 0;return r.json().then(N)})};
+Promise.all(['/talentradar/','/talentradar/en.html'].map(function(p){return G(encodeURIComponent(p))})).then(function(t){return t[0]+t[1]}).catch(function(){return G('TOTAL')}).then(function(n){
+if(!n||n<MIN)return;
+el.innerHTML=' · <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'+n.toLocaleString('fr-FR');el.hidden=false}).catch(function(){})})();
 </script>
 <script data-goatcounter="https://talentradar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
